@@ -11,9 +11,17 @@ for (let n of input) {
 
 const sorted = [...occurrences].sort((a, b) => b[1] - a[1]);
 const topThree = sorted.slice(0, 3).map(([value, _]) => value);
-const result = topThree.reduce(
+const result1 = topThree.reduce(
   (accumulator, result) => accumulator * result,
   1,
 );
 
-console.log(`Day 1: ${result}`);
+console.log(`Part 1: ${result1}`);
+
+const lastThree = sorted.slice(-3).map(([value, _]) => value);
+const result2 = lastThree.reduce(
+  (accumulator, result) => accumulator * result,
+  1
+);
+
+console.log(`Part 2: ${result2}`);
